@@ -7,7 +7,7 @@ from functions.write_file import (write_file_tool, write_file)
 from functions.get_file_content import (get_file_content_tool, get_file_content)
 
 MODEL = "gpt-oss:20b"
-MAX_ITERATIONS=5
+MAX_ITERATIONS=10
 
 
 class Role:
@@ -86,10 +86,10 @@ def main():
         if args.verbose:
             print(f"\n--- Iteration {iteration} ---")
 
+        messages.append({"role": Role.ASSISTANT, "content": response.message.content})
         for tool in response.message.tool_calls:
             call_response = call_function(tool.function, verbose=args.verbose)
             messages.append({"role": Role.TOOL, "content": call_response})
-
         # Get next response after tool execution
         response = chat(MODEL, messages, tools=tools)
         messages.append(response.message)
