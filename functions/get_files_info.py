@@ -1,6 +1,20 @@
 import os
 MAX_CHARS = 10000
 
+get_files_info_tool = {
+    'type': 'function',
+    'function': {
+        'name': 'get_files_info',
+        'description': 'Get information about files in a directory within the specified working directory.',
+        'parameters': {
+            'type': 'object',
+            'required': [ 'directory'],
+            'properties': {
+                'directory': {'type': 'string', 'description': 'The directory path relative to the working directory (default is current directory)'},
+            },
+        },
+    },
+}
 
 def get_files_info(working_directory, directory="."):
     abs_working_dir = os.path.abspath(working_directory)

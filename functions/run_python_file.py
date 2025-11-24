@@ -1,6 +1,24 @@
 import os
 import subprocess
 
+run_python_file_tool = {
+    'type': 'function',
+    'function': {
+        'name': 'run_python_file',
+        'description': 'Run a python script',
+        'parameters': {
+            'type': 'object',
+            'required': ['file_path'],
+            'properties': {
+                'file_path': {'type': 'string',
+                                'description': 'The path to the python script'},
+                'args': {'type': 'array', 'items': {'type': 'string'}
+                         }
+            },
+        },
+    }
+}
+
 
 def run_python_file(working_directory, file_path, args=None):
     abs_working_dir = os.path.abspath(working_directory)
