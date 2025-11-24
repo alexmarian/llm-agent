@@ -1,4 +1,5 @@
 import os
+MAX_CHARS = 10000
 
 
 def get_files_info(working_directory, directory="."):
